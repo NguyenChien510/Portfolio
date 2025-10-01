@@ -10,18 +10,16 @@ const projects = [
     description:
       "A modern e-commerce web application for buying and selling laptops, featuring user authentication, product management, and a responsive design.",
     image: project1Image1,
-    tags: ["ReactJS", "TailwindCSS", "ExpressJS", "MySQL", "shadcn", "MUI"],
-    demoUrl: "#",
+    tags: ["ReactJS", "Tailwind", "ExpressJS", "MySQL", "shadcn"],
     githubUrl: "https://github.com/NguyenChien510/LaptopShop",
   },
   {
     id: 2,
-    title: "MegaMart",
+    title: "E-Commerce Website",
     description:
       "A comprehensive multi-category e-commerce platform with complete shopping features, order management, and product rating system.",
     image: project1Image2,
-    tags: ["HTML-CSS-JS", "Spring Boot", "Mysql"],
-    demoUrl: "#",
+    tags: ["HTML-CSS-JS", "Spring Boot", "MySQL"],
     githubUrl: "https://github.com/NguyenChien510/E-Commerce-Website-Project",
   },
   {
@@ -30,9 +28,8 @@ const projects = [
     description:
       "A platform for users to connect, share, and collaborate on various topics.",
     image: project1Image3,
-    tags: ["HTML-CSS-JS", "Django", "Mysql"],
-    demoUrl: "#",
-    githubUrl: "#",
+    tags: ["HTML-CSS-JS", "Django", "MySQL"],
+    githubUrl: "https://github.com/NguyenChien510/SocialNetwork_Django",
   },
 ];
 
@@ -54,9 +51,10 @@ export const ProjectsSection = () => {
           {projects.map((project, key) => (
             <div
               key={key}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col"
             >
-              <div className="w-full">
+              {/* Image */}
+              <div>
                 <img
                   src={project.image}
                   alt={project.title}
@@ -64,35 +62,51 @@ export const ProjectsSection = () => {
                 />
               </div>
 
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground">
+              {/* Content */}
+              <div className="p-6 flex flex-col flex-1">
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2 mb-4 line-clamp-2 max-h-14 overflow-hidden">
+                  {project.tags.map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground"
+                    >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="text-xl font-semibold mb-1"> {project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex justify-between items-center">
+                {/* Title + Description */}
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold mb-1">
+                    {project.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
+                    {project.description}
+                  </p>
+                </div>
+
+                {/* Links luôn ở dưới cùng */}
+                <div className="mt-auto flex justify-between items-center pt-4 border-t">
                   <div className="flex space-x-3">
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <ExternalLink size={20} />
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <Github size={20} />
-                    </a>
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        className="text-foreground/80 hover:text-primary transition-colors duration-300"
+                      >
+                        <ExternalLink size={20} />
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        className="text-foreground/80 hover:text-primary transition-colors duration-300"
+                      >
+                        <Github size={20} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
